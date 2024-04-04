@@ -18,12 +18,12 @@ export class AppMenuComponent {
         label: '',
         items: [
           {
-            label: 'Dashboard',
+            label: 'داشبورد',
             icon: PrimeIcons.HOME,
             routerLink: ['/'],
           },
           {
-            label: 'Articles',
+            label: 'مقالات',
             icon: PrimeIcons.BOOK,
             routerLink: ['/articles'],
           },

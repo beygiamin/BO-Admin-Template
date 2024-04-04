@@ -35,6 +35,9 @@
   }
 
   a {
+    span {
+      padding-top: 5px;
+    }
     user-select: none;
 
     &.active-menuitem {
