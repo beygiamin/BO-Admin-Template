@@ -91,19 +91,20 @@
 
   <h5>تم ها</h5>
   <div class="grid my-3">
-    <div class="col-3">
+    <div *ngFor="let theme of themes" class="col-3">
       <button
+        [ngClass]="activeTheme(theme.name) ? 'active-theme' : ''"
         class="p-link w-2rem h-2rem"
-        (click)="changeTheme('lara-light-indigo', 'light')"
+        (click)="changeTheme(theme.name, theme.colorScheme)"
       >
         <img
-          src="assets/layout/images/themes/lara-light-indigo.png"
+          src="{{ theme.src }}"
           class="w-2rem h-2rem"
-          alt="Lara Light Indigo"
+          alt="{{ theme.name }}"
         />
       </button>
     </div>
-    <div class="col-3">
+    <!-- <div class="col-3">
       <button
         class="p-link w-2rem h-2rem"
         (click)="changeTheme('lara-light-blue', 'light')"
@@ -282,7 +283,7 @@
           alt="Arya Purple"
         />
       </button>
-    </div>
+    </div> -->
   </div>
 </p-sidebar>
 

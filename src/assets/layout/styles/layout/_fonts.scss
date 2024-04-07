@@ -64,8 +64,3 @@ $persian-unicode-range: U+20-21, U+24-25, U+27-3A, U+3C-3E, U+5B-5F, U+7C, U+A0,
   unicode-range: $persian-unicode-range;
   src: url("../../../fonts/Yekan-Bakh/YekanBakh-Fat.woff2") format("woff2");
 }
-:root {
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-  font-variation-settings: normal;
-  --font-feature-settings: "cv02", "cv03", "cv04", "cv11";
-}

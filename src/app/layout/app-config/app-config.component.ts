@@ -8,6 +8,8 @@ import { InputSwitchModule } from 'primeng/inputswitch';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+import themes from '../api/themes.json';
+
 const modules = [
   CommonModule,
   SidebarModule,
@@ -24,9 +26,8 @@ const modules = [
 })
 export class AppConfigComponent {
   @Input() minimal: boolean = false;
-
   scales: number[] = [12, 13, 14, 15, 16];
-
+  themes = themes;
   constructor(
     public layoutService: LayoutService,
     public menuService: MenuService
@@ -96,11 +97,20 @@ export class AppConfigComponent {
     return this.layoutService.config().colorScheme;
   }
 
+  activeTheme(name: string) {
+    if (name == this.theme) {
+      return true;
+    } else {
+      return false;
+    }
+  }
   onConfigButtonClick() {
     this.layoutService.showConfigSidebar();
   }
 
   changeTheme(theme: string, colorScheme: string) {
+    console.log(this.themes);
+
     this.theme = theme;
     this.colorScheme = colorScheme;
   }
