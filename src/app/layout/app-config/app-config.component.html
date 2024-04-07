@@ -13,7 +13,7 @@
   [transitionOptions]="'.3s cubic-bezier(0, 0, 0.2, 1)'"
   styleClass="layout-config-sidebar w-20rem"
 >
-  <h5>Scale</h5>
+  <h5>سایز</h5>
   <div class="flex align-items-center">
     <button
       icon="pi pi-minus"
@@ -41,7 +41,7 @@
   </div>
 
   <ng-container *ngIf="!minimal">
-    <h5>Menu Type</h5>
+    <h5>نوع منو</h5>
     <div class="field-radiobutton">
       <p-radioButton
         name="menuMode"
@@ -49,7 +49,7 @@
         [(ngModel)]="menuMode"
         inputId="mode1"
       ></p-radioButton>
-      <label for="mode1">Static</label>
+      <label for="mode1">ثابت</label>
     </div>
     <div class="field-radiobutton">
       <p-radioButton
@@ -58,12 +58,12 @@
         [(ngModel)]="menuMode"
         inputId="mode2"
       ></p-radioButton>
-      <label for="mode2">Overlay</label>
+      <label for="mode2">روی صفحه</label>
     </div>
   </ng-container>
 
   <ng-container *ngIf="!minimal">
-    <h5>Input Style</h5>
+    <h5>نوع فرم ها</h5>
     <div class="flex">
       <div class="field-radiobutton flex-1">
         <p-radioButton
@@ -72,7 +72,7 @@
           [(ngModel)]="inputStyle"
           inputId="outlined_input"
         ></p-radioButton>
-        <label for="outlined_input">Outlined</label>
+        <label for="outlined_input">حاشیه دار</label>
       </div>
       <div class="field-radiobutton flex-1">
         <p-radioButton
@@ -81,16 +81,16 @@
           [(ngModel)]="inputStyle"
           inputId="filled_input"
         ></p-radioButton>
-        <label for="filled_input">Filled</label>
+        <label for="filled_input">پر</label>
       </div>
     </div>
 
-    <h5>Ripple Effect</h5>
+    <h5>افکت ارتعاش</h5>
     <p-inputSwitch [(ngModel)]="ripple"></p-inputSwitch>
   </ng-container>
 
-  <h5>PrimeOne Design - 2022</h5>
-  <div class="grid">
+  <h5>تم ها</h5>
+  <div class="grid my-3">
     <div class="col-3">
       <button
         class="p-link w-2rem h-2rem"
@@ -187,10 +187,6 @@
         />
       </button>
     </div>
-  </div>
-
-  <h5>PrimeOne Design - 2021</h5>
-  <div class="grid">
     <div class="col-3">
       <button
         class="p-link w-2rem h-2rem"

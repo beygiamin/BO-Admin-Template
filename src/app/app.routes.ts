@@ -9,5 +9,5 @@ export const routes: Routes = [
     //   { path: '', loadChildren: () => import('./components/dashboard/dashboard.module').then(m => m.DashboardModule) },
     // ]
   },
-  { path: '**', redirectTo: '/notfound' },
+  // { path: '**', redirectTo: '/notfound' },
 ];
