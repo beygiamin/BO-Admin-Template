@@ -36,7 +36,7 @@
 
   a {
     span {
-      padding-top: 5px;
+      padding-top: 2.5px;
     }
     user-select: none;
 
@@ -54,7 +54,9 @@
       }
     }
   }
-
+  .layout-menuitem-icon {
+    margin-left: 0.5rem;
+  }
   ul {
     margin: 0;
     padding: 0;
@@ -72,13 +74,9 @@
       transition: background-color $transitionDuration,
         box-shadow $transitionDuration;
 
-      .layout-menuitem-icon {
-        margin-left: 0.5rem;
-      }
-
       .layout-submenu-toggler {
         font-size: 75%;
-        margin-left: auto;
+        margin-right: auto;
         transition: transform $transitionDuration;
       }
 

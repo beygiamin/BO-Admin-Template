@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { PrimeIcons } from 'primeng/api';
+import { MenuItem, PrimeIcons } from 'primeng/api';
 import { LayoutService } from '../../service/app.layout.service';
 import { MenuItemComponent } from './menu-item/menu-item.component';
 
@@ -11,30 +11,18 @@ import { MenuItemComponent } from './menu-item/menu-item.component';
   templateUrl: './menu.component.html',
 })
 export class AppMenuComponent {
-  model: any[] = [];
+  nav: MenuItem[] = [];
   constructor(public layoutService: LayoutService) {
-    this.model = [
+    this.nav = [
       {
-        label: '',
         items: [
-          {
-            label: 'داشبورد',
-            icon: PrimeIcons.HOME,
-            routerLink: ['/'],
-          },
           {
             label: 'مقالات',
             icon: PrimeIcons.BOOK,
-            routerLink: ['/articles'],
+            routerLink: ['/'],
           },
         ],
       },
-      // {
-      //   label: 'مقالات',
-      //   items: [
-
-      //   ],
-      // },
     ];
   }
 }
