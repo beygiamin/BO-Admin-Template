@@ -31,7 +31,14 @@ export class AppConfigComponent {
   constructor(
     public layoutService: LayoutService,
     public menuService: MenuService
-  ) {}
+  ) {
+    const theme: { name: string; colorScheme: string } = JSON.parse(
+      localStorage.getItem('theme')!
+    );
+    if (theme) {
+      this.changeTheme(theme.name, theme.colorScheme);
+    }
+  }
 
   get visible(): boolean {
     return this.layoutService.state.configSidebarVisible;
@@ -109,10 +116,10 @@ export class AppConfigComponent {
   }
 
   changeTheme(theme: string, colorScheme: string) {
-    console.log(this.themes);
-
     this.theme = theme;
     this.colorScheme = colorScheme;
+
+    this.saveTheme(theme, colorScheme);
   }
 
   decrementScale() {
@@ -121,5 +128,10 @@ export class AppConfigComponent {
 
   incrementScale() {
     this.scale++;
+  }
+
+  saveTheme(name: string, scheme: string) {
+    const theme = { name: name, colorScheme: scheme };
+    localStorage.setItem('theme', JSON.stringify(theme));
   }
 }
