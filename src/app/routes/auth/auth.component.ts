@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
 import { LoginComponent } from './login/login.component';
-import { AuthModule } from './auth.module';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-auth',
   standalone: true,
-  imports: [LoginComponent, AuthModule],
+  imports: [LoginComponent, RouterOutlet],
   providers: [],
   templateUrl: './auth.component.html',
   styles: ``,
