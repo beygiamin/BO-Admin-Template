@@ -19,7 +19,7 @@ export class AppMenuComponent {
           {
             label: 'مقالات',
             icon: PrimeIcons.BOOK,
-            routerLink: ['/'],
+            routerLink: ['/articles'],
           },
         ],
       },

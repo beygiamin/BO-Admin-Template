@@ -2,9 +2,11 @@ import { Routes } from '@angular/router';
 
 export const layoutRoutes: Routes = [
   {
-    path: 'crud',
+    path: 'articles',
     loadChildren: () =>
-      import('./views/crud/crud.module').then((m) => m.CrudModule),
+      import('../layout/views/articles/articles.module').then(
+        (m) => m.ArticlesModule
+      ),
   },
   //   {
   //     path: '',
