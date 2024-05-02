@@ -8,7 +8,7 @@ import { lastValueFrom, map } from 'rxjs';
 @Injectable({
   providedIn: 'root',
 })
-export class BaseService<T> implements BaseServiceInterface<T> {
+export abstract class BaseService<T> implements BaseServiceInterface<T> {
   httpHeaders = new HttpHeaders();
   constructor(private _http: HttpClient) {
     this.httpHeaders.set('Authorization', '');
@@ -17,7 +17,8 @@ export class BaseService<T> implements BaseServiceInterface<T> {
     this.httpHeaders.set('Access-Control-Allow-Headers', 'Content-Type');
     this.httpHeaders.set('Access-Control-Allow-Origin', '*');
   }
-  async get(route: string, filter?: any): Promise<Result<T>> {
+
+  async get(route: string, filter?: any) {
     let params;
     if (filter) {
       params = new HttpParams({ fromObject: filter });

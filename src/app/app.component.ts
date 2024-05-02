@@ -14,12 +14,13 @@ export class AppComponent {
   title = 'BO-Admin-Template';
 
   constructor(
-    private primengConfig: PrimeNGConfig,
-    private layoutService: LayoutService
-  ) {}
+    private _primengConfig: PrimeNGConfig,
+    private _layoutService: LayoutService
+  ) // private _startupService:
+  {}
 
   ngOnInit() {
-    this.primengConfig.ripple = true;
+    this._primengConfig.ripple = true;
   }
 
   ngAfterViewInit() {
@@ -31,13 +32,13 @@ export class AppComponent {
     }
   }
   set theme(val: string) {
-    this.layoutService.config.update((config) => ({
+    this._layoutService.config.update((config) => ({
       ...config,
       theme: val,
     }));
   }
   set colorScheme(val: string) {
-    this.layoutService.config.update((config) => ({
+    this._layoutService.config.update((config) => ({
       ...config,
       colorScheme: val,
     }));

@@ -21,7 +21,6 @@ const inMemoryScrollingFeature: InMemoryScrollingFeature =
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    BaseService,
     provideHttpClient(),
     provideRouter(routes, withHashLocation(), inMemoryScrollingFeature),
     provideAnimations(),
