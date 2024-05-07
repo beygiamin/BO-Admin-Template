@@ -18,7 +18,7 @@ export abstract class BaseService<T> implements BaseServiceInterface<T> {
     this.httpHeaders.set('Access-Control-Allow-Origin', '*');
   }
 
-  async get(route: string, filter?: any) {
+  async get(route: string, filter?: any): Promise<Result<T>> {
     let params;
     if (filter) {
       params = new HttpParams({ fromObject: filter });

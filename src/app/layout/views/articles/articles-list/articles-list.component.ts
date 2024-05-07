@@ -4,6 +4,8 @@ import { ArticleService } from '../articles.service';
 import { ArticlesFilter } from './articles-filter';
 import { Subscription } from 'rxjs';
 import { InputTextModule } from 'primeng/inputtext';
+import { Page } from '../../../../shared/models/page.interface';
+import { ArticleModel } from '../models/article.interface';
 @Component({
   selector: 'app-articles-list',
   standalone: true,
@@ -12,24 +14,16 @@ import { InputTextModule } from 'primeng/inputtext';
   styles: ``,
 })
 export class ArticlesListComponent {
-  tableData = [
-    {
-      name: 'سلام',
-      groupTitle: 'گروه 1',
-      rating: '5',
-      image: 'arya-blue.png',
-      isActive: true,
-    },
-  ];
+  tableData: ArticleModel[] = [] as ArticleModel[];
   tableCols = [
-    { field: 'name', header: 'نام' },
+    { field: 'title', header: 'نام' },
     { field: 'groupTitle', header: 'دسته بندی' },
-    { field: 'rating', header: 'امتیاز' },
-    { field: 'image', header: 'تصویر' },
+    { field: 'rate', header: 'امتیاز' },
+    { field: 'cardImagePath', header: 'تصویر' },
     { field: 'isActive', header: 'وضعیت' },
   ];
   subscription: Subscription | undefined;
-  constructor(private _articleService: ArticleService) {}
+  constructor(private _articleService: ArticleService<Page<ArticleModel[]>>) {}
 
   ngOnInit() {
     this.getArticles();
@@ -41,8 +35,8 @@ export class ArticlesListComponent {
 
   getArticles() {
     this.subscription = this._articleService.filter$.subscribe({
-      next: () => {
-        this._articleService.getArticles();
+      next: async () => {
+        this.tableData = (await this._articleService.getArticles()).data.items;
       },
     });
   }

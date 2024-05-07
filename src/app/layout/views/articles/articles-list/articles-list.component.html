@@ -19,7 +19,8 @@
 
     <ng-template pTemplate="header">
       <tr>
-        @for (col of tableCols; track $index) { @if (col.field == 'image' ) {
+        @for (col of tableCols; track $index) { @if (col.field ==
+        'cardImagePath' ) {
         <th pResizableColumn>
           {{ col.header }}
         </th>
@@ -32,14 +33,15 @@
     </ng-template>
     <ng-template pTemplate="body" let-item>
       <tr>
-        @for (col of tableCols; track $index) { @if (col.field == 'image') {
+        @for (col of tableCols; track $index) { @if (col.field ==
+        'cardImagePath') {
         <td style="width: 14%; min-width: 10rem">
           <span class="p-column-title">{{ col.header }}</span>
           <img
-            [src]="'assets/layout/images/themes/' + item.image"
+            [src]="'assets/layout/images/themes/' + item.cardImagePath"
             [alt]="item.name"
-            width="100"
-            class="shadow-4"
+            width="85"
+            class="shadow-4 w-"
           />
         </td>
         } @else {

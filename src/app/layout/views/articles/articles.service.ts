@@ -1,30 +1,15 @@
 import { Injectable } from '@angular/core';
 import { BaseService } from '../../../shared/services/base/base.service';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, tap } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 import { ArticlesFilter } from './articles-list/articles-filter';
-import { ArticleModel } from './models/article.interface';
-import { ArticleDetail } from './models/single-article.interface';
-import { Page as PageInterface } from '../../../shared/models/page.interface';
-
-class Page<T> implements PageInterface<T> {
-  pageNumber!: number;
-  pageSize!: number;
-  totalPages!: number;
-  totalCount!: number;
-  hasPreviousPage!: boolean;
-  hasNextPage!: boolean;
-  items!: T;
-}
 
 @Injectable({
   providedIn: 'root',
 })
-export class ArticleService extends BaseService<
-  ArticleDetail | Page<ArticleModel[]>
-> {
+export class ArticleService<T> extends BaseService<T> {
   // * Articles
-  articlesSubject = new BehaviorSubject<ArticleModel[]>([] as ArticleModel[]);
+  articlesSubject = new BehaviorSubject<T>({} as T);
   // * Articles
 
   // * FILTERS
@@ -42,10 +27,7 @@ export class ArticleService extends BaseService<
 
   async getArticles() {
     let res = await this.get('Article', this.filterSubject.value);
-
-    if (res.data instanceof Page) {
-      debugger;
-      console.log(res);
-    }
+    this.articlesSubject.next(res.data);
+    return res;
   }
 }
