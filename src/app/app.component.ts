@@ -1,7 +1,6 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { PrimeNGConfig } from 'primeng/api';
-import { AppConfigComponent } from './layout/app-config/app-config.component';
 import { LayoutService } from './layout/service/app.layout.service';
 
 @Component({
@@ -15,9 +14,8 @@ export class AppComponent {
 
   constructor(
     private _primengConfig: PrimeNGConfig,
-    private _layoutService: LayoutService
-  ) // private _startupService:
-  {}
+    private _layoutService: LayoutService // private _startupService:
+  ) {}
 
   ngOnInit() {
     this._primengConfig.ripple = true;

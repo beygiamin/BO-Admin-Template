@@ -7,6 +7,8 @@ import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Subscription, filter } from 'rxjs';
 import { LayoutService } from './service/app.layout.service';
+import { ToastModule } from 'primeng/toast';
+import { MessageService } from 'primeng/api';
 
 const components = [
   AppConfigComponent,
@@ -15,12 +17,13 @@ const components = [
   AppSidebarComponent,
 ];
 
-const modules = [RouterOutlet, CommonModule];
+const modules = [RouterOutlet, CommonModule, ToastModule];
 
 @Component({
   selector: 'app-layout',
   standalone: true,
   imports: [components, modules],
+  providers: [MessageService],
   templateUrl: './app-layout.component.html',
 })
 export class AppLayoutComponent {
