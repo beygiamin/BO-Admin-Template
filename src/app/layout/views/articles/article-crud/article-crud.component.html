@@ -1,5 +1,18 @@
 <div class="p-6 card">
-  <div id="editor" style="min-height: 500px"></div>
+  @if (formGroup) {
+  <form [formGroup]="formGroup">
+    <div class="flex justify-content-start">
+      <!-- Inputs -->
+      <span class="p-float-label">
+        <input id="title" type="text" pInputText />
+        <label htmlFor="title">عنوان</label>
+      </span>
+      <!-- Inputs -->
+    </div>
 
-  <button pButton pRipple dir="ltr" label="ایجاد" (click)="post()"></button>
+    <!-- Quill -->
+    <div #quillContainer style="min-height: 500px"></div>
+    <!-- Quill -->
+  </form>
+  }
 </div>

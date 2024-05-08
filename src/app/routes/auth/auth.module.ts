@@ -1,6 +1,13 @@
 import { NgModule } from '@angular/core';
-import { RouterModule } from '@angular/router';
-import { authRoutes } from './auth.routes';
+import { RouterModule, Routes } from '@angular/router';
+
+const authRoutes: Routes = [
+  {
+    path: 'login',
+    loadComponent: () =>
+      import('./login/login.component').then((m) => m.LoginComponent),
+  },
+];
 
 @NgModule({
   imports: [RouterModule.forChild(authRoutes)],

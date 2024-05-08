@@ -3,7 +3,6 @@ import { BaseService } from '../../../shared/services/base/base.service';
 import { HttpClient } from '@angular/common/http';
 import { BehaviorSubject } from 'rxjs';
 import { ArticlesFilter } from './articles-list/articles-filter';
-import { ArticleModel } from './models/article.interface';
 
 @Injectable({
   providedIn: 'root',
