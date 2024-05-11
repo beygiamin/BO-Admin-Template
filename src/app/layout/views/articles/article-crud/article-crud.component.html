@@ -1,18 +1,92 @@
-<div class="p-6 card">
-  @if (formGroup) {
-  <form [formGroup]="formGroup">
-    <div class="flex justify-content-start">
-      <!-- Inputs -->
-      <span class="p-float-label">
-        <input id="title" type="text" pInputText />
-        <label htmlFor="title">عنوان</label>
-      </span>
-      <!-- Inputs -->
-    </div>
+<div class="grid">
+  <div class="col-12">
+    <div class="p-6 card">
+      @if (formGroup) {
+      <form [formGroup]="formGroup">
+        <div
+          class="flex justify-content-start align-items-start flex-wrap my-5"
+        >
+          <!-- Inputs -->
 
-    <!-- Quill -->
-    <div #quillContainer style="min-height: 500px"></div>
-    <!-- Quill -->
-  </form>
-  }
+          <!-- Each -->
+          <span class="p-float-label mx-2 my-4">
+            <input formControlName="title" id="title" type="text" pInputText />
+            <label htmlFor="title">اسم</label>
+          </span>
+          <!-- Each -->
+
+          <!-- Each -->
+          <span class="p-float-label mx-2 my-4">
+            <input
+              formControlName="secondTitle"
+              id="secondTitle"
+              type="text"
+              pInputText
+            />
+            <label htmlFor="secondTitle">اسم دوم</label>
+          </span>
+          <!-- Each -->
+
+          <!-- Each -->
+          <span class="p-float-label mx-2 my-4">
+            <input
+              formControlName="browserTitle"
+              id="browserTitle"
+              type="text"
+              pInputText
+            />
+            <label htmlFor="browserTitle">عنوان در URL</label>
+          </span>
+          <!-- Each -->
+
+          <div class="flex-grow-1 w-full flex flex-wrap align-items-start">
+            <!-- Each -->
+            <span class="p-float-label mx-2 my-4 inline-block flex-grow-1">
+              <textarea
+                class="w-full"
+                id="brief"
+                formControlName="brief"
+                pInputTextarea
+                rows="3"
+              ></textarea>
+              <label htmlFor="brief">توضیح مختصر</label>
+            </span>
+            <!-- Each -->
+
+            <!-- Each -->
+            <span class="p-float-label mx-2 my-4 inline-block flex-grow-1">
+              <textarea
+                class="w-full"
+                id="metaDescription"
+                formControlName="metaDescription"
+                pInputTextarea
+                rows="3"
+              ></textarea>
+              <label htmlFor="metaDescription">توضیح در متا</label>
+            </span>
+            <!-- Each -->
+          </div>
+
+          <!-- Each -->
+          <span class="p-float-label mx-2 my-4 inline-block flex-grow-1">
+            <p-inputMask
+              id="studyTime"
+              dir="ltr"
+              mask="99:99:99"
+              formControlName="studyTime"
+            />
+            <label htmlFor="studyTime">زمان مطالعه</label>
+          </span>
+          <!-- Each -->
+
+          <!-- Inputs -->
+        </div>
+
+        <!-- Quill -->
+        <div #quillContainer style="min-height: 500px"></div>
+        <!-- Quill -->
+      </form>
+      }
+    </div>
+  </div>
 </div>

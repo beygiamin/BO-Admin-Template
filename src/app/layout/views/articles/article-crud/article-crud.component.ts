@@ -13,17 +13,19 @@ import { toastSuccess } from '../../../../configs/toast';
 import { ButtonModule } from 'primeng/button';
 import { RippleModule } from 'primeng/ripple';
 import { CrudModule } from '../../../../shared/modules/crud.module';
-import {
-  FormBuilder,
-  FormControl,
-  FormGroup,
-  Validators,
-} from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { InputMaskModule } from 'primeng/inputmask';
 
 @Component({
   selector: 'app-article-crud',
   standalone: true,
-  imports: [CommonModule, ButtonModule, RippleModule, CrudModule],
+  imports: [
+    CommonModule,
+    ButtonModule,
+    RippleModule,
+    CrudModule,
+    InputMaskModule,
+  ],
   templateUrl: './article-crud.component.html',
   styles: ``,
 })
@@ -72,16 +74,27 @@ export class ArticleCrudComponent {
   setFormControl() {
     this.formGroup = this.formBuilder.group({
       title: [
-        null,
-        Validators.required,
-        Validators.minLength(2),
-        Validators.maxLength(60),
+        '',
+        [
+          Validators.required,
+          Validators.minLength(2),
+          Validators.maxLength(60),
+        ],
       ],
-      brief: new FormControl('', [Validators.maxLength(135)]),
-      browserTitle: new FormControl('', Validators.required),
-      studyTime: new FormControl(''),
-      colorCode: new FormControl(''),
-      metaDescription: new FormControl(),
+      brief: ['', Validators.minLength(2)],
+      browserTitle: ['', Validators.required],
+      studyTime: [null],
+      colorCode: [''],
+      metaDescription: ['', Validators.minLength(2)],
+      secondTitle: ['', Validators.minLength(2)],
     });
+  }
+
+  get formControls() {
+    let controls: string[] = [];
+    for (let key in this.formGroup?.controls) {
+      controls.push(key);
+    }
+    return controls;
   }
 }
