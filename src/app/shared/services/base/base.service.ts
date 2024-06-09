@@ -1,12 +1,7 @@
 import { Injectable } from '@angular/core';
 import { BaseServiceInterface } from './base-service.interface';
 import { Result } from '../../models/result..interface';
-import {
-  HttpClient,
-  HttpErrorResponse,
-  HttpHeaders,
-  HttpParams,
-} from '@angular/common/http';
+import { HttpClient, HttpErrorResponse, HttpHeaders, HttpParams } from '@angular/common/http';
 import { environment } from '../../../../environments/environment';
 import { catchError, lastValueFrom, map, throwError } from 'rxjs';
 
